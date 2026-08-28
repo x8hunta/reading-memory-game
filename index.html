@@ -9,6 +9,7 @@
     --bg: #f1f5f9;
     --card: #ffffff;
     --ink: #0f172a;
+    --ink-2: #1e293b;
     --muted: #475569;
     --border: #e2e8f0;
     --accent: #0f172a;
@@ -35,16 +36,13 @@
     padding: 2.5rem 1.5rem 4rem;
   }
   h1 {
-    font-size: 1.75rem;
+    font-size: 1.85rem;
     font-weight: 700;
-    margin: 0 0 1rem;
-    letter-spacing: -0.01em;
+    margin: 0 0 0.5rem;
+    letter-spacing: -0.015em;
+    line-height: 1.2;
   }
-  h2 {
-    font-size: 1.15rem;
-    font-weight: 600;
-    margin: 0;
-  }
+  h2 { font-size: 1.05rem; font-weight: 600; margin: 0; }
   .muted { color: var(--muted); }
 
   .card {
@@ -65,23 +63,188 @@
     padding: 0.7rem 1.25rem;
     border-radius: 10px;
     cursor: pointer;
-    transition: transform 0.05s ease, background 0.15s ease;
+    transition: transform 0.05s ease, background 0.15s ease, opacity 0.15s ease;
   }
   .btn:hover:not(:disabled) { transform: translateY(-1px); }
   .btn:active:not(:disabled) { transform: translateY(0); }
-  .btn:disabled {
-    background: #94a3b8;
-    cursor: not-allowed;
+  .btn:disabled { background: #94a3b8; cursor: not-allowed; }
+  .btn.ghost {
+    background: transparent;
+    color: var(--ink);
+    border: 1px solid var(--border);
   }
+  .btn.ghost:hover:not(:disabled) { background: #f8fafc; }
+  .btn.small { padding: 0.45rem 0.85rem; font-size: 0.95rem; }
 
-  .row {
-    display: flex;
-    gap: 0.75rem;
-    align-items: center;
-    flex-wrap: wrap;
-  }
+  .row { display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap; }
   .spacer { flex: 1; }
 
+  .topbar {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+  }
+  .topbar .home {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--ink);
+    padding: 0.45rem 0.8rem;
+    border-radius: 8px;
+    font: inherit;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .topbar .home:hover { background: #f8fafc; }
+
+  /* Landing */
+  .hero { text-align: center; padding: 1rem 0 1.5rem; }
+  .hero .sub {
+    color: var(--muted);
+    margin: 0.5rem auto 0;
+    max-width: 540px;
+    font-size: 1.05rem;
+  }
+  .mode-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+  @media (max-width: 640px) {
+    .mode-grid { grid-template-columns: 1fr; }
+  }
+  .mode-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    text-align: left;
+    cursor: pointer;
+    transition: transform 0.1s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    outline: none;
+  }
+  .mode-card:hover, .mode-card:focus-visible {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 14px rgba(0,0,0,.08);
+    border-color: var(--ink);
+  }
+  .mode-card .badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: #f1f5f9;
+    margin-bottom: 0.75rem;
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--ink-2);
+  }
+  .mode-card h3 {
+    margin: 0 0 0.4rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+  }
+  .mode-card p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.95rem;
+    line-height: 1.45;
+  }
+
+  /* Topic grid */
+  .topic-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+    margin-top: 1.25rem;
+  }
+  .topic-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem;
+    cursor: pointer;
+    transition: transform 0.1s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    text-align: left;
+    width: 100%;
+    font: inherit;
+    color: inherit;
+  }
+  .topic-card:hover, .topic-card:focus-visible {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,.08);
+    border-color: var(--ink);
+    outline: none;
+  }
+  .topic-card .tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    background: #f1f5f9;
+    border: 1px solid var(--border);
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+    color: var(--muted);
+    margin-bottom: 0.6rem;
+  }
+  .topic-card h3 { margin: 0 0 0.35rem; font-size: 1.05rem; font-weight: 600; }
+  .topic-card p { margin: 0; color: var(--muted); font-size: 0.9rem; line-height: 1.4; }
+
+  /* Custom mode form */
+  .form { display: flex; flex-direction: column; gap: 1rem; }
+  .form label { display: flex; flex-direction: column; gap: 0.4rem; font-weight: 600; font-size: 0.95rem; }
+  .form label.inline { flex-direction: row; align-items: center; gap: 0.6rem; cursor: pointer; user-select: none; font-weight: 500; }
+  .form .hint { font-weight: 400; color: var(--muted); font-size: 0.85rem; }
+  textarea, input[type="text"], input[type="password"] {
+    width: 100%;
+    padding: 0.7rem 0.9rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #fff;
+    font: inherit;
+    color: inherit;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+  textarea { min-height: 170px; resize: vertical; }
+  textarea:focus, input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .file-row input { padding: 0.45rem; }
+
+  .err {
+    background: var(--bad-bg);
+    color: var(--bad-ink);
+    border: 1px solid var(--bad);
+    padding: 0.7rem 0.9rem;
+    border-radius: 8px;
+    font-size: 0.95rem;
+  }
+
+  .spinner {
+    display: inline-block;
+    width: 14px; height: 14px;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+    vertical-align: -2px;
+    margin-right: 0.5rem;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* Game screens */
+  .passage-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+  }
   .timer {
     font-variant-numeric: tabular-nums;
     font-size: 1.25rem;
@@ -96,19 +259,75 @@
   .timer.warn   { color: var(--warn); border-color: var(--warn); background: #fffbeb; }
   .timer.danger { color: var(--bad);  border-color: var(--bad);  background: #fef2f2; }
 
-  .passage-meta {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
+  .progress {
+    height: 6px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
     margin-bottom: 1rem;
-    flex-wrap: wrap;
+  }
+  .progress .bar {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 999px;
+    transition: width 0.3s ease;
   }
 
-  .ready {
-    text-align: center;
-    padding: 4rem 2rem;
+  .q-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    box-shadow: 0 1px 3px rgba(0,0,0,.04);
+    animation: fadeUp 0.22s ease-out both;
   }
+  .q-prompt {
+    font-weight: 600;
+    margin-bottom: 1rem;
+    line-height: 1.4;
+    font-size: 1.05rem;
+  }
+  .option {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 0.75rem 1rem;
+    margin-bottom: 0.5rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #fff;
+    cursor: pointer;
+    font: inherit;
+    color: inherit;
+    transition: background 0.1s ease, border-color 0.1s ease, color 0.1s ease;
+  }
+  .option:hover:not(:disabled) { background: #f8fafc; }
+  .option:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .option.correct  { background: var(--good-bg); border-color: var(--good); color: var(--good-ink); }
+  .option.wrong    { background: var(--bad-bg);  border-color: var(--bad);  color: var(--bad-ink); }
+  .option:disabled { cursor: default; }
+  .option .letter {
+    display: inline-block;
+    width: 1.6rem;
+    font-weight: 700;
+  }
+
+  .feedback-tag {
+    display: inline-block;
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 0.3rem 0.7rem;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+  }
+  .feedback-tag.correct { background: var(--good-bg); color: var(--good-ink); border-color: var(--good); }
+  .feedback-tag.wrong   { background: var(--bad-bg);  color: var(--bad-ink);  border-color: var(--bad); }
+
+  /* Ready countdown */
+  .ready { text-align: center; padding: 3.5rem 2rem; }
   .ready .num {
     font-size: 7rem;
     font-weight: 700;
@@ -124,67 +343,37 @@
     color: var(--muted);
   }
 
-  .q-card {
-    background: var(--card);
+  /* Results */
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+    margin: 1.5rem 0;
+  }
+  @media (max-width: 540px) {
+    .stat-grid { grid-template-columns: 1fr 1fr; }
+    .stat-grid .stat:last-child { grid-column: 1 / -1; }
+  }
+  .stat {
+    background: #f8fafc;
     border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 1.25rem 1.25rem 1rem;
-    margin-bottom: 1rem;
-    box-shadow: 0 1px 3px rgba(0,0,0,.04);
-    animation: fadeUp 0.22s ease-out both;
-  }
-  .q-card:nth-of-type(2) { animation-delay: 0.06s; }
-  .q-card:nth-of-type(3) { animation-delay: 0.12s; }
-
-  .q-prompt {
-    font-weight: 600;
-    margin-bottom: 0.85rem;
-    line-height: 1.4;
-  }
-
-  .option {
-    display: block;
-    width: 100%;
-    text-align: left;
-    padding: 0.7rem 0.9rem;
-    margin-bottom: 0.45rem;
-    border: 1px solid #cbd5e1;
-    border-radius: 8px;
-    background: #fff;
-    cursor: pointer;
-    font: inherit;
-    color: inherit;
-    transition: background 0.1s ease, border-color 0.1s ease, color 0.1s ease;
-  }
-  .option:hover:not(:disabled) { background: #f8fafc; }
-  .option:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-  }
-  .option.selected { border-color: var(--accent); background: #f1f5f9; }
-  .option.correct  { background: var(--good-bg); border-color: var(--good); color: var(--good-ink); }
-  .option.wrong    { background: var(--bad-bg);  border-color: var(--bad);  color: var(--bad-ink); }
-  .option:disabled { cursor: default; }
-
-  .score-pill {
-    display: inline-block;
-    background: #f1f5f9;
-    border: 1px solid var(--border);
-    padding: 0.35rem 0.8rem;
-    border-radius: 999px;
-    font-weight: 600;
-    font-size: 0.95rem;
-  }
-
-  .final {
+    border-radius: 10px;
+    padding: 1rem 0.75rem;
     text-align: center;
-    padding: 3rem 2rem;
   }
-  .final .big {
-    font-size: 3.25rem;
+  .stat .v {
+    font-size: 1.75rem;
     font-weight: 700;
-    margin: 0.5rem 0 1rem;
     font-variant-numeric: tabular-nums;
+    line-height: 1.1;
+  }
+  .stat .k {
+    font-size: 0.75rem;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 600;
+    margin-top: 0.25rem;
   }
 
   @keyframes fadeUp {
@@ -204,88 +393,120 @@
 (() => {
   "use strict";
 
-  const PASSAGES = [
+  // ============================================================
+  // DATA: Default pre-configured passages (Mode A)
+  // ============================================================
+  const DEFAULT_TOPICS = [
     {
+      id: "orion",
+      tag: "Sci-Fi · Space",
       title: "The Orion Protocol",
+      blurb: "A station commander's three-step ignition sequence.",
       body: "To initiate the Orion Protocol, the station commander must first align the external solar arrays to exactly 45 degrees. After a mandatory three-minute delay, the primary reactor output must be manually reduced to 72% capacity. Finally, the operator must flip the blue override switch located in Sector 4. If this sequence is interrupted, the entire system enters an automatic 12-hour lockdown.",
       questions: [
-        {
-          prompt: "What angle must the solar arrays be aligned to?",
-          options: ["30 degrees", "45 degrees", "60 degrees", "72 degrees"],
-          correctIndex: 1,
-        },
-        {
-          prompt: "How long is the mandatory delay before reducing the reactor output?",
-          options: ["1 minute", "3 minutes", "5 minutes", "12 minutes"],
-          correctIndex: 1,
-        },
-        {
-          prompt: "What color is the override switch in Sector 4?",
-          options: ["Red", "Green", "Yellow", "Blue"],
-          correctIndex: 3,
-        },
+        { prompt: "What angle must the solar arrays be aligned to?",
+          options: ["30 degrees", "45 degrees", "60 degrees", "72 degrees"], correctIndex: 1 },
+        { prompt: "How long is the mandatory delay before reducing the reactor output?",
+          options: ["1 minute", "3 minutes", "5 minutes", "12 minutes"], correctIndex: 1 },
+        { prompt: "What color is the override switch in Sector 4?",
+          options: ["Red", "Green", "Yellow", "Blue"], correctIndex: 3 },
+        { prompt: "What must be reduced to 72% capacity?",
+          options: ["Solar array output", "Primary reactor output", "Coolant flow", "Backup battery"], correctIndex: 1 },
+        { prompt: "How long is the automatic lockdown if the sequence is interrupted?",
+          options: ["2 hours", "6 hours", "12 hours", "24 hours"], correctIndex: 2 },
+        { prompt: "In which sector is the override switch located?",
+          options: ["Sector 1", "Sector 2", "Sector 3", "Sector 4"], correctIndex: 3 },
+        { prompt: "Which step happens FIRST in the Orion Protocol?",
+          options: ["Reducing reactor output", "Aligning the solar arrays", "Flipping the override switch", "Triggering the lockdown"], correctIndex: 1 },
+        { prompt: "The Orion Protocol fails partly because the sequence is:",
+          options: ["Self-correcting", "Interruptible", "Run in parallel", "Automated end-to-end"], correctIndex: 1 },
+        { prompt: "Which component is NOT mentioned in the Orion Protocol?",
+          options: ["Solar arrays", "Reactor", "Override switch", "Communicator"], correctIndex: 3 },
       ],
     },
     {
+      id: "vesper",
+      tag: "Biology",
       title: "The Vesper Owl",
+      blurb: "Characteristics and diet of a rare nocturnal bird.",
       body: "The Vesper Owl is a rare nocturnal predator native only to the Silver Pine Forest. It is easily identified by its 34-inch wingspan and the three distinct white stripes across its tail feathers. Unlike common owls, its diet consists almost exclusively of glowing neon beetles, which it hunts during a narrow window between midnight and 2:00 AM. In the wild, the Vesper Owl lives for approximately 14 years.",
       questions: [
-        {
-          prompt: "What is the average wingspan of the Vesper Owl?",
-          options: ["24 inches", "30 inches", "34 inches", "40 inches"],
-          correctIndex: 2,
-        },
-        {
-          prompt: "How many white stripes are on the owl's tail feathers?",
-          options: ["Two", "Three", "Four", "Five"],
-          correctIndex: 1,
-        },
-        {
-          prompt: "What makes up the primary diet of the Vesper Owl?",
-          options: ["Field mice", "Neon beetles", "Silver moths", "Pine snakes"],
-          correctIndex: 1,
-        },
+        { prompt: "What is the average wingspan of the Vesper Owl?",
+          options: ["24 inches", "30 inches", "34 inches", "40 inches"], correctIndex: 2 },
+        { prompt: "How many white stripes are on the owl's tail feathers?",
+          options: ["Two", "Three", "Four", "Five"], correctIndex: 1 },
+        { prompt: "What makes up the primary diet of the Vesper Owl?",
+          options: ["Field mice", "Neon beetles", "Silver moths", "Pine snakes"], correctIndex: 1 },
+        { prompt: "During what time window does the Vesper Owl hunt?",
+          options: ["6 PM to 8 PM", "9 PM to 11 PM", "Midnight to 2 AM", "4 AM to 6 AM"], correctIndex: 2 },
+        { prompt: "How long does the Vesper Owl typically live in the wild?",
+          options: ["8 years", "10 years", "14 years", "20 years"], correctIndex: 2 },
+        { prompt: "Which forest is the Vesper Owl native to?",
+          options: ["Silver Pine Forest", "Black Oak Forest", "Red Cedar Forest", "White Birch Forest"], correctIndex: 0 },
+        { prompt: "The Vesper Owl is best described as:",
+          options: ["A common diurnal raptor", "A rare nocturnal predator", "A social flocking bird", "A coastal scavenger"], correctIndex: 1 },
+        { prompt: "Which feature helps identify the Vesper Owl at a glance?",
+          options: ["Bright orange eyes", "Three white tail stripes", "A blue-gray beak", "A spotted chest"], correctIndex: 1 },
+        { prompt: "How does the Vesper Owl differ from common owls?",
+          options: ["It is larger", "It migrates seasonally", "Its diet is mostly neon beetles", "It nests in burrows"], correctIndex: 2 },
       ],
     },
     {
+      id: "cobalt",
+      tag: "History · Trade",
       title: "The Cobalt Treaty",
+      blurb: "A 2042 agreement that ended a long trade dispute.",
       body: "Signed on October 14, 2042, the Cobalt Treaty finally resolved a bitter trade dispute between the Northern Coalition and the island of Oakhaven. The agreement mandated that Oakhaven export exactly 50,000 tons of raw cobalt annually. In exchange, the Northern Coalition agreed to provide heavy agricultural subsidies specifically for wheat and soy, with shipments arriving on the 15th of every month.",
       questions: [
-        {
-          prompt: "In what year was the Cobalt Treaty signed?",
-          options: ["2038", "2040", "2042", "2045"],
-          correctIndex: 2,
-        },
-        {
-          prompt: "How much raw cobalt must Oakhaven export annually?",
-          options: ["15,000 tons", "42,000 tons", "50,000 tons", "100,000 tons"],
-          correctIndex: 2,
-        },
-        {
-          prompt: "What two specific crops were subsidized under the treaty?",
-          options: ["Corn and wheat", "Wheat and soy", "Soy and rice", "Rice and corn"],
-          correctIndex: 1,
-        },
+        { prompt: "In what year was the Cobalt Treaty signed?",
+          options: ["2038", "2040", "2042", "2045"], correctIndex: 2 },
+        { prompt: "How much raw cobalt must Oakhaven export annually?",
+          options: ["15,000 tons", "42,000 tons", "50,000 tons", "100,000 tons"], correctIndex: 2 },
+        { prompt: "What two specific crops were subsidized under the treaty?",
+          options: ["Corn and wheat", "Wheat and soy", "Soy and rice", "Rice and corn"], correctIndex: 1 },
+        { prompt: "On what day of the month do subsidy shipments arrive?",
+          options: ["1st", "5th", "15th", "30th"], correctIndex: 2 },
+        { prompt: "Which two parties signed the Cobalt Treaty?",
+          options: ["The Northern Coalition and the island of Oakhaven", "The Southern Bloc and the Republic of Maris", "The Empire and the Free Cities", "The Atlantic Pact and the Pacific League"], correctIndex: 0 },
+        { prompt: "On what exact date was the treaty signed?",
+          options: ["September 14, 2042", "October 14, 2042", "November 14, 2042", "October 4, 2042"], correctIndex: 1 },
+        { prompt: "What commodity did the Northern Coalition receive under the treaty?",
+          options: ["Wheat", "Soy", "Raw cobalt", "Refined steel"], correctIndex: 2 },
+        { prompt: "What kind of dispute did the treaty resolve?",
+          options: ["A border conflict", "A trade dispute", "A fishing rights case", "A naval arms race"], correctIndex: 1 },
+        { prompt: "How are the agricultural subsidies delivered?",
+          options: ["Quarterly shipments", "Direct cash transfers", "Monthly shipments on the 15th", "Annual bulk deliveries"], correctIndex: 2 },
       ],
     },
   ];
 
+  // ============================================================
+  // STATE
+  // ============================================================
   const READ_SECONDS = 30;
   const READY_COUNT = 3;
 
   const state = {
-    phase: "idle",
-    passageIdx: 0,
-    totalScore: 0,
-    passageScore: 0,
-    selections: [],
+    screen: "landing",     // landing | modeA | modeB | ready | reading | quiz | results
+    passage: null,
+    sourceTitle: "",
+    sourceMode: null,      // "default" | "custom"
     shuffledQuestions: [],
-    timer: null,
+    currentQ: 0,
+    answers: [],           // [{selectedIndex, correct, timeMs}]
+    totalStart: 0,
+    qStart: 0,
     remaining: READ_SECONDS,
+    timer: null,
+    apiKey: "",
+    useMock: true,
   };
 
   const app = document.getElementById("app");
 
+  // ============================================================
+  // UTILS
+  // ============================================================
   function shuffle(arr) {
     const a = arr.slice();
     for (let i = a.length - 1; i > 0; i--) {
@@ -295,7 +516,7 @@
     return a;
   }
 
-  function shuffleQuestionsFor(passage) {
+  function shuffleQuestions(passage) {
     return passage.questions.map((q) => {
       const correctText = q.options[q.correctIndex];
       const opts = shuffle(q.options);
@@ -307,20 +528,24 @@
     });
   }
 
-  function formatTime(s) {
-    return `0:${String(s).padStart(2, "0")}`;
+  function escapeHTML(s) {
+    return String(s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
   }
 
-  function render() {
-    clearTimer();
-    app.innerHTML = "";
-    switch (state.phase) {
-      case "idle":       return renderStart();
-      case "ready":      return renderReady();
-      case "reading":    return renderReading();
-      case "quiz":       return renderQuiz();
-      case "final":      return renderFinal();
-    }
+  function formatTime(s) {
+    return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+  }
+
+  function formatDuration(ms) {
+    const s = Math.max(0, Math.round(ms / 1000));
+    const mm = Math.floor(s / 60);
+    const ss = s % 60;
+    return mm === 0 ? `${ss}s` : `${mm}m ${String(ss).padStart(2, "0")}s`;
   }
 
   function clearTimer() {
@@ -330,37 +555,370 @@
     }
   }
 
-  function renderStart() {
+  const LETTERS = ["A","B","C","D"];
+  function letter(i) { return LETTERS[i] || "?"; }
+
+  // ============================================================
+  // LLM + MOCK GENERATORS (Mode B)
+  // ============================================================
+  const LLM_SYSTEM_PROMPT = `You generate content for a reading-comprehension memory game.
+
+Given the user's source text, perform exactly two tasks:
+
+1. Distill the most important, recallable facts into a single self-contained passage of 150 to 250 words. Use neutral, third-person prose. Do not editorialize.
+
+2. Create exactly 9 multiple-choice questions about SPECIFIC RECALLABLE details in the passage — numbers, dates, names, sequences, colors, exact phrases. Each question must have exactly 4 answer options (A, B, C, D) and EXACTLY ONE correct answer. The 3 distractors must be plausible but unambiguously wrong.
+
+Return ONLY a JSON object (no prose, no markdown fences) matching this schema:
+{
+  "title": "string (3-7 words)",
+  "body": "string (150-250 words)",
+  "questions": [
+    {"prompt": "string", "options": ["A) ...", "B) ...", "C) ...", "D) ..."], "correctIndex": 0}
+  ]
+}
+correctIndex is 0-3. Output must parse as JSON.`;
+
+  async function generateWithLLM(text, apiKey) {
+    const res = await fetch("https://api.openai.com/v1/chat/completions", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": `Bearer ${apiKey}`,
+      },
+      body: JSON.stringify({
+        model: "gpt-4o-mini",
+        temperature: 0.4,
+        response_format: { type: "json_object" },
+        messages: [
+          { role: "system", content: LLM_SYSTEM_PROMPT },
+          { role: "user", content: `Source text:\n\n${text}` },
+        ],
+      }),
+    });
+    if (!res.ok) {
+      const t = await res.text();
+      throw new Error(`API error ${res.status}: ${t.slice(0, 200)}`);
+    }
+    const data = await res.json();
+    const content = data?.choices?.[0]?.message?.content;
+    if (!content) throw new Error("Empty response from API.");
+    return JSON.parse(content);
+  }
+
+  function generateMock(text) {
+    const cleaned = text.replace(/\s+/g, " ").trim();
+    if (!cleaned) throw new Error("Please paste or upload some source text first.");
+
+    const allWords = cleaned.split(/\s+/);
+    let passageWords = allWords.slice(0, 220);
+    if (passageWords.length < 40) passageWords = allWords.slice();
+    const minCut = Math.max(40, passageWords.length - 25);
+    for (let i = passageWords.length - 1; i >= minCut; i--) {
+      if (/[.!?]/.test(passageWords[i])) {
+        passageWords = passageWords.slice(0, i + 1);
+        break;
+      }
+    }
+    const body = passageWords.join(" ");
+
+    const sents = cleaned
+      .split(/(?<=[.!?])\s+/)
+      .filter((s) => /[A-Za-z]/.test(s) && s.length > 12);
+
+    const facts = [];
+    for (const s of sents) {
+      const year = s.match(/\b(1[6-9]\d{2}|20\d{2})\b/);
+      const num  = s.match(/\b(\d[\d,\.]*)\b/);
+      const cap  = s.match(/\b([A-Z][a-z]{2,})\b/);
+      const val = (year && year[0]) || (num && num[0]) || (cap && cap[0]);
+      if (val && val.length > 1) facts.push({ sentence: s, value: val });
+      if (facts.length >= 20) break;
+    }
+
+    const tokenPool = Array.from(new Set(
+      (cleaned.match(/\b\d[\d,\.]*\b/g) || [])
+        .concat(cleaned.match(/\b[A-Z][a-zA-Z]{2,}\b/g) || [])
+    )).filter((w) => w && w.length > 1);
+
+    function distractors(correct, n = 6) {
+      const out = new Set();
+      const pool = tokenPool.filter((w) => w !== correct);
+      while (out.size < n && pool.length) {
+        const idx = Math.floor(Math.random() * pool.length);
+        out.add(pool.splice(idx, 1)[0]);
+      }
+      let i = 0;
+      while (out.size < n) { i++; out.add(`Option ${correct} ${i}`); }
+      return Array.from(out);
+    }
+
+    function makeQuestion(fact) {
+      const ds = distractors(fact.value, 6);
+      if (ds.length < 3) return null;
+      const opts = shuffle([fact.value, ds[0], ds[1], ds[2]]).slice(0, 4);
+      const ci = opts.indexOf(fact.value);
+      if (ci < 0) return null;
+      return {
+        prompt: `According to the source, which of these is referenced?`,
+        options: opts,
+        correctIndex: ci,
+      };
+    }
+
+    const used = new Set();
+    const questions = [];
+    for (const f of facts) {
+      const key = f.value + "::" + f.sentence.slice(0, 25);
+      if (used.has(key)) continue;
+      used.add(key);
+      const q = makeQuestion(f);
+      if (q) questions.push(q);
+      if (questions.length >= 9) break;
+    }
+
+    let padN = 0;
+    while (questions.length < 9) {
+      padN++;
+      const f = facts[questions.length % Math.max(1, facts.length)] || { value: `fact-${questions.length + 1}` };
+      const ds = distractors(f.value, 6);
+      const opts = shuffle([f.value, ds[0], ds[1], ds[2]]).slice(0, 4);
+      const ci = Math.max(0, opts.indexOf(f.value));
+      questions.push({
+        prompt: `Which item below appears in the source?`,
+        options: opts,
+        correctIndex: ci,
+      });
+    }
+
+    const titleWords = passageWords.slice(0, 6).join(" ");
+    const title = (titleWords.charAt(0).toUpperCase() + titleWords.slice(1))
+      .replace(/[^\w\s]/g, "").trim() || "Custom Passage";
+
+    return { title, body, questions: questions.slice(0, 9) };
+  }
+
+  function normalizeQuestion(q) {
+    if (!q || !q.prompt || !Array.isArray(q.options)) return null;
+    let opts = q.options.slice(0, 4).map((o) =>
+      String(o).replace(/^\s*[A-D][\)\.\:\-]\s*/i, "").trim()
+    );
+    while (opts.length < 4) opts.push(`Option ${letter(opts.length)}`);
+    let ci = Number(q.correctIndex);
+    if (!Number.isInteger(ci) || ci < 0 || ci >= 4) {
+      const ans = String(q.correctAnswer || q.answer || "")
+        .replace(/^\s*[A-D][\)\.\:\-]\s*/i, "").trim();
+      ci = opts.findIndex((o) => o === ans);
+    }
+    if (!Number.isInteger(ci) || ci < 0 || ci >= 4) ci = 0;
+    return { prompt: String(q.prompt).trim(), options: opts, correctIndex: ci };
+  }
+
+  function validatePassage(p) {
+    if (!p || typeof p !== "object") throw new Error("Invalid passage object.");
+    if (!Array.isArray(p.questions) || p.questions.length < 3) {
+      throw new Error("Passage must include at least 3 questions.");
+    }
+    const wc = String(p.body || "").trim().split(/\s+/).filter(Boolean).length;
+    if (wc < 30) throw new Error("Passage is too short to be playable.");
+    return true;
+  }
+
+  // ============================================================
+  // RENDER ROUTER
+  // ============================================================
+  function render() {
+    clearTimer();
+    app.innerHTML = "";
+    switch (state.screen) {
+      case "landing":  return renderLanding();
+      case "modeA":    return renderModeA();
+      case "modeB":    return renderModeB();
+      case "ready":    return renderReady();
+      case "reading":  return renderReading();
+      case "quiz":     return renderQuiz();
+      case "results":  return renderResults();
+    }
+  }
+
+  function renderLanding() {
     app.innerHTML = `
-      <div class="card pop">
+      <div class="hero pop">
         <h1>Reading Comprehension &amp; Memory</h1>
-        <p class="muted">
-          You'll read a short passage for 30 seconds. When the timer ends,
-          the text disappears and you'll answer three multiple-choice
-          questions from memory. Once you submit, your answers are locked —
-          so read carefully.
-        </p>
-        <div style="margin-top: 1.5rem;">
-          <button class="btn" id="begin" type="button">Begin</button>
+        <p class="sub">Read a passage under timed pressure, then answer recall questions from working memory.</p>
+      </div>
+      <div class="mode-grid">
+        <div class="mode-card pop" id="mode-a" role="button" tabindex="0">
+          <div class="badge">A</div>
+          <h3>Default Passages</h3>
+          <p>Pick from pre-built topics. No setup — play instantly.</p>
+        </div>
+        <div class="mode-card pop" id="mode-b" role="button" tabindex="0">
+          <div class="badge">B</div>
+          <h3>Custom Document</h3>
+          <p>Paste notes or upload a .txt file. Optionally use an AI to generate the questions.</p>
         </div>
       </div>
     `;
-    document.getElementById("begin").addEventListener("click", () => {
-      state.passageIdx = 0;
-      state.totalScore = 0;
-      enterReady();
+    document.getElementById("mode-a").addEventListener("click", () => {
+      state.screen = "modeA";
+      render();
     });
+    document.getElementById("mode-b").addEventListener("click", () => {
+      state.screen = "modeB";
+      render();
+    });
+  }
+
+  function renderModeA() {
+    const cards = DEFAULT_TOPICS.map((t, i) => `
+      <button class="topic-card pop" data-id="${t.id}" type="button" style="animation-delay:${i * 60}ms">
+        <div class="tag">${escapeHTML(t.tag)}</div>
+        <h3>${escapeHTML(t.title)}</h3>
+        <p>${escapeHTML(t.blurb)}</p>
+      </button>
+    `).join("");
+    app.innerHTML = `
+      <div class="topbar">
+        <button class="home" id="home-btn" type="button">← Home</button>
+        <span class="muted">Default Passages</span>
+      </div>
+      <h1 style="margin-bottom: 0.25rem;">Choose a topic</h1>
+      <p class="muted">Each topic runs a 30-second reading phase, then 9 recall questions.</p>
+      <div class="topic-grid">${cards}</div>
+    `;
+    document.getElementById("home-btn").addEventListener("click", () => {
+      state.screen = "landing";
+      render();
+    });
+    document.querySelectorAll(".topic-card").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.dataset.id;
+        const t = DEFAULT_TOPICS.find((x) => x.id === id);
+        if (t) startGame(t, "default");
+      });
+    });
+  }
+
+  function renderModeB() {
+    app.innerHTML = `
+      <div class="topbar">
+        <button class="home" id="home-btn" type="button">← Home</button>
+        <span class="muted">Custom Document</span>
+      </div>
+      <h1 style="margin-bottom: 0.25rem;">Build a passage from your own text</h1>
+      <p class="muted">Paste study notes or upload a .txt file. We'll condense it into a playable game with 9 questions.</p>
+      <div class="card" style="margin-top: 1.25rem;">
+        <div class="form">
+          <label>
+            <span>Source text</span>
+            <span class="hint">Paste below, or upload a .txt file.</span>
+          </label>
+          <textarea id="src-text" placeholder="Paste notes, an article, lecture transcript, or any study material..."></textarea>
+          <label class="file-row">
+            <span>Or upload a .txt file</span>
+            <input type="file" id="src-file" accept=".txt,text/plain" />
+          </label>
+          <label class="inline">
+            <input type="checkbox" id="mock-toggle" ${state.useMock ? "checked" : ""} />
+            <span>Use client-side mock parser <span class="hint">(no API key needed; quality is lower)</span></span>
+          </label>
+          <label>
+            <span>API key <span class="hint">(optional — overrides the mock. Sent only from your browser, never stored.)</span></span>
+            <input type="password" id="api-key" placeholder="sk-..." autocomplete="off" value="${escapeHTML(state.apiKey)}" />
+          </label>
+          <div id="err"></div>
+          <div class="row" style="margin-top: 0.25rem;">
+            <button class="btn" id="generate" type="button">Generate &amp; Play</button>
+            <span class="muted" id="gen-hint" style="font-size: 0.9rem;"></span>
+          </div>
+        </div>
+      </div>
+    `;
+    const ta = document.getElementById("src-text");
+    const fileInput = document.getElementById("src-file");
+    document.getElementById("home-btn").addEventListener("click", () => {
+      state.screen = "landing";
+      render();
+    });
+    fileInput.addEventListener("change", async () => {
+      const f = fileInput.files && fileInput.files[0];
+      if (!f) return;
+      try {
+        ta.value = await f.text();
+      } catch (e) {
+        const errEl = document.getElementById("err");
+        errEl.innerHTML = `<div class="err">Failed to read file: ${escapeHTML(e.message)}</div>`;
+      }
+    });
+    document.getElementById("generate").addEventListener("click", async () => {
+      const errEl = document.getElementById("err");
+      errEl.innerHTML = "";
+      const text = ta.value.trim();
+      if (!text) {
+        errEl.innerHTML = `<div class="err">Please provide some source text first.</div>`;
+        return;
+      }
+      state.useMock = document.getElementById("mock-toggle").checked;
+      state.apiKey = document.getElementById("api-key").value.trim();
+      const btn = document.getElementById("generate");
+      btn.disabled = true;
+      const orig = btn.textContent;
+      btn.innerHTML = `<span class="spinner"></span>Generating…`;
+      const hint = document.getElementById("gen-hint");
+      hint.textContent = (state.useMock || !state.apiKey) ? "Using mock parser…" : "Calling LLM…";
+      try {
+        let result;
+        if (state.useMock || !state.apiKey) {
+          await new Promise((r) => setTimeout(r, 350));
+          result = generateMock(text);
+        } else {
+          result = await generateWithLLM(text, state.apiKey);
+        }
+        validatePassage(result);
+        result.title = (result.title || "Custom Passage").toString().trim();
+        result.body = String(result.body || "").trim();
+        result.questions = result.questions.map(normalizeQuestion).filter(Boolean);
+        if (result.questions.length < 3) {
+          throw new Error("Passage needs at least 3 valid questions.");
+        }
+        startGame(result, "custom");
+      } catch (e) {
+        errEl.innerHTML = `<div class="err">${escapeHTML(e.message || String(e))}</div>`;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = orig;
+        hint.textContent = "";
+      }
+    });
+  }
+
+  // ============================================================
+  // GAME LOOP
+  // ============================================================
+  function startGame(passage, sourceMode) {
+    state.passage = passage;
+    state.sourceTitle = (passage.title || "Passage").toString().trim();
+    state.sourceMode = sourceMode || state.sourceMode || "default";
+    state.shuffledQuestions = shuffleQuestions(passage);
+    state.currentQ = 0;
+    state.answers = [];
+    state.totalStart = performance.now();
+    enterReady();
+  }
+
+  function enterReady() {
+    state.screen = "ready";
+    render();
   }
 
   function renderReady() {
     app.innerHTML = `
       <div class="card ready pop">
-        <div class="label" id="ready-label">Get ready</div>
+        <div class="label">Get ready</div>
         <div class="num" id="ready-num">${READY_COUNT}</div>
         <div class="muted">Reading starts in…</div>
-        <div class="muted" style="margin-top:0.75rem; font-size:0.95rem;">
-          Passage ${state.passageIdx + 1} of ${PASSAGES.length} · ${PASSAGES[state.passageIdx].title}
-        </div>
+        <div class="muted" style="margin-top: 0.75rem; font-size: 0.95rem;">${escapeHTML(state.sourceTitle)}</div>
       </div>
     `;
     let n = READY_COUNT;
@@ -371,7 +929,7 @@
         clearInterval(state.timer);
         state.timer = null;
         numEl.textContent = "Go!";
-        setTimeout(enterReading, 350);
+        setTimeout(() => enterReading(), 350);
       } else {
         numEl.textContent = n;
         numEl.classList.remove("pop");
@@ -381,37 +939,8 @@
     }, 1000);
   }
 
-  function renderReading() {
-    const p = PASSAGES[state.passageIdx];
-    app.innerHTML = `
-      <div class="passage-meta">
-        <h2>${p.title} · <span class="muted" style="font-weight:500;">Passage ${state.passageIdx + 1} of ${PASSAGES.length}</span></h2>
-        <div class="timer" id="timer">${formatTime(state.remaining)}</div>
-      </div>
-      <div class="card">
-        <p style="margin:0;">${p.body}</p>
-      </div>
-    `;
-    updateTimerClasses();
-  }
-
-  function updateTimerClasses() {
-    const el = document.getElementById("timer");
-    if (!el) return;
-    el.classList.remove("warn", "danger");
-    if (state.remaining <= 5) el.classList.add("danger");
-    else if (state.remaining <= 10) el.classList.add("warn");
-  }
-
-  function enterReady() {
-    state.phase = "ready";
-    state.shuffledQuestions = shuffleQuestionsFor(PASSAGES[state.passageIdx]);
-    state.selections = state.shuffledQuestions.map(() => null);
-    render();
-  }
-
   function enterReading() {
-    state.phase = "reading";
+    state.screen = "reading";
     state.remaining = READ_SECONDS;
     render();
     state.timer = setInterval(() => {
@@ -429,129 +958,155 @@
     }, 1000);
   }
 
+  function renderReading() {
+    const p = state.passage;
+    app.innerHTML = `
+      <div class="passage-meta">
+        <h2>${escapeHTML(p.title)}</h2>
+        <div class="row">
+          <div class="timer" id="timer">${formatTime(state.remaining)}</div>
+          <button class="btn small ghost" id="skip" type="button">I'm ready</button>
+        </div>
+      </div>
+      <div class="card">
+        <p style="margin: 0;">${escapeHTML(p.body)}</p>
+      </div>
+    `;
+    updateTimerClasses();
+    document.getElementById("skip").addEventListener("click", () => {
+      if (state.screen !== "reading") return;
+      clearInterval(state.timer);
+      state.timer = null;
+      enterQuiz();
+    });
+  }
+
+  function updateTimerClasses() {
+    const el = document.getElementById("timer");
+    if (!el) return;
+    el.classList.remove("warn", "danger");
+    if (state.remaining <= 5) el.classList.add("danger");
+    else if (state.remaining <= 10) el.classList.add("warn");
+  }
+
   function enterQuiz() {
-    state.phase = "quiz";
-    state.passageScore = 0;
+    state.screen = "quiz";
+    state.currentQ = 0;
+    state.answers = [];
+    state.qStart = performance.now();
     render();
   }
 
   function renderQuiz() {
-    const p = PASSAGES[state.passageIdx];
-    const qs = state.shuffledQuestions;
-    const allAnswered = () => state.selections.every((s) => s !== null);
-
-    const cards = qs.map((q, qi) => `
-      <div class="q-card" style="animation-delay:${qi * 60}ms">
-        <div class="q-prompt">${qi + 1}. ${escapeHTML(q.prompt)}</div>
-        ${q.options.map((opt, oi) => `
-          <button type="button" class="option" data-q="${qi}" data-o="${oi}">${escapeHTML(opt)}</button>
-        `).join("")}
-      </div>
+    const total = state.shuffledQuestions.length;
+    const q = state.shuffledQuestions[state.currentQ];
+    const optionsHTML = q.options.map((opt, oi) => `
+      <button type="button" class="option" data-o="${oi}">
+        <span class="letter">${letter(oi)}.</span> ${escapeHTML(opt)}
+      </button>
     `).join("");
-
+    const pct = Math.round(((state.currentQ) / total) * 100);
     app.innerHTML = `
       <div class="passage-meta">
-        <h2>${p.title} · <span class="muted" style="font-weight:500;">Recall</span></h2>
-        <div class="score-pill">Passage ${state.passageIdx + 1} of ${PASSAGES.length}</div>
+        <h2>${escapeHTML(state.sourceTitle)}</h2>
+        <div class="row">
+          <span class="muted" style="font-size: 0.95rem;">Question ${state.currentQ + 1} of ${total}</span>
+        </div>
       </div>
-      ${cards}
-      <div class="row" style="margin-top:1rem;">
-        <button class="btn" id="submit" type="button" ${allAnswered() ? "" : "disabled"}>Submit answers</button>
+      <div class="progress"><div class="bar" style="width:${pct}%"></div></div>
+      <div class="q-card" id="q-card">
+        <div class="q-prompt">${escapeHTML(q.prompt)}</div>
+        ${optionsHTML}
       </div>
     `;
-
     document.querySelectorAll(".option").forEach((btn) => {
       btn.addEventListener("click", () => {
-        if (btn.disabled) return;
-        const qi = +btn.dataset.q;
-        const oi = +btn.dataset.o;
-        state.selections[qi] = oi;
-        const card = btn.closest(".q-card");
-        card.querySelectorAll(".option").forEach((b) => b.classList.remove("selected"));
-        btn.classList.add("selected");
-        const submit = document.getElementById("submit");
-        if (submit) submit.disabled = !allAnswered();
+        answerCurrent(Number(btn.dataset.o));
       });
     });
-
-    document.getElementById("submit").addEventListener("click", submitQuiz);
   }
 
-  function submitQuiz() {
-    const qs = state.shuffledQuestions;
-    qs.forEach((q, qi) => {
-      const choices = document.querySelectorAll(`.option[data-q="${qi}"]`);
-      const chosen = state.selections[qi];
-      choices.forEach((b, oi) => {
-        b.disabled = true;
-        b.classList.remove("selected");
-        if (oi === q.correctIndex) b.classList.add("correct");
-        else if (oi === chosen) b.classList.add("wrong");
-      });
-      if (chosen === q.correctIndex) state.passageScore += 1;
+  function answerCurrent(oi) {
+    const q = state.shuffledQuestions[state.currentQ];
+    const isCorrect = oi === q.correctIndex;
+    state.answers.push({
+      selectedIndex: oi,
+      correct: isCorrect,
+      timeMs: performance.now() - state.qStart,
     });
-    state.totalScore += state.passageScore;
 
-    const submit = document.getElementById("submit");
-    if (submit) submit.remove();
+    const opts = document.querySelectorAll(".option");
+    opts.forEach((b, idx) => {
+      b.disabled = true;
+      if (idx === q.correctIndex) b.classList.add("correct");
+      else if (idx === oi && !isCorrect) b.classList.add("wrong");
+    });
 
-    const isLast = state.passageIdx === PASSAGES.length - 1;
+    const card = document.getElementById("q-card");
     const row = document.createElement("div");
     row.className = "row";
-    row.style.marginTop = "1rem";
-    const score = document.createElement("div");
-    score.className = "score-pill";
-    score.textContent = `This passage: ${state.passageScore} / ${qs.length}`;
-    row.appendChild(score);
+    row.style.marginTop = "0.85rem";
+    const isLast = state.currentQ === state.shuffledQuestions.length - 1;
+    const tag = document.createElement("span");
+    tag.className = `feedback-tag ${isCorrect ? "correct" : "wrong"}`;
+    tag.textContent = isCorrect ? "Correct" : "Incorrect";
+    row.appendChild(tag);
     const spacer = document.createElement("div");
     spacer.className = "spacer";
     row.appendChild(spacer);
-    const nextBtn = document.createElement("button");
-    nextBtn.className = "btn";
-    nextBtn.id = "next";
-    nextBtn.type = "button";
-    nextBtn.textContent = isLast ? "See final score" : "Next passage";
-    row.appendChild(nextBtn);
-    app.appendChild(row);
-
-    nextBtn.addEventListener("click", () => {
+    const next = document.createElement("button");
+    next.className = "btn small";
+    next.id = "next";
+    next.type = "button";
+    next.textContent = isLast ? "See results" : "Next question";
+    row.appendChild(next);
+    card.appendChild(row);
+    next.addEventListener("click", () => {
       if (isLast) {
-        state.phase = "final";
+        state.screen = "results";
         render();
       } else {
-        state.passageIdx += 1;
-        enterReady();
+        state.currentQ += 1;
+        state.qStart = performance.now();
+        render();
       }
     });
   }
 
-  function renderFinal() {
-    const total = PASSAGES.reduce((s, p) => s + p.questions.length, 0);
+  function renderResults() {
+    const total = state.shuffledQuestions.length;
+    const correctCount = state.answers.filter((a) => a.correct).length;
+    const pct = total ? Math.round((correctCount / total) * 100) : 0;
+    const elapsed = formatDuration(performance.now() - state.totalStart);
+
     app.innerHTML = `
-      <div class="card final pop">
-        <div class="label" style="font-weight:600; letter-spacing:.08em; text-transform:uppercase; font-size:.85rem; color:var(--muted);">Final score</div>
-        <div class="big">${state.totalScore} / ${total}</div>
-        <p class="muted">Nice work. Want another round?</p>
-        <button class="btn" id="again" type="button">Play again</button>
+      <div class="card pop" style="text-align: center;">
+        <div style="font-weight:600; letter-spacing:.08em; text-transform:uppercase; font-size:.8rem; color:var(--muted);">Results</div>
+        <h1 style="margin-top: 0.5rem;">${escapeHTML(state.sourceTitle)}</h1>
+        <div class="stat-grid">
+          <div class="stat"><div class="v">${correctCount} / ${total}</div><div class="k">Score</div></div>
+          <div class="stat"><div class="v">${pct}%</div><div class="k">Accuracy</div></div>
+          <div class="stat"><div class="v">${escapeHTML(elapsed)}</div><div class="k">Time elapsed</div></div>
+        </div>
+        <div class="row" style="justify-content: center;">
+          <button class="btn" id="again" type="button">Play Again</button>
+          <button class="btn ghost" id="back" type="button">Switch Mode</button>
+        </div>
       </div>
     `;
     document.getElementById("again").addEventListener("click", () => {
-      state.passageIdx = 0;
-      state.totalScore = 0;
-      state.passageScore = 0;
-      state.shuffledQuestions = [];
-      state.selections = [];
-      enterReady();
+      startGame(state.passage, state.sourceMode);
     });
-  }
-
-  function escapeHTML(s) {
-    return String(s)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;")
-      .replace(/'/g, "&#39;");
+    document.getElementById("back").addEventListener("click", () => {
+      if (state.sourceMode === "custom") state.apiKey = "";
+      state.passage = null;
+      state.sourceTitle = "";
+      state.sourceMode = null;
+      state.shuffledQuestions = [];
+      state.answers = [];
+      state.screen = "landing";
+      render();
+    });
   }
 
   render();
