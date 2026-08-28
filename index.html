@@ -1,0 +1,561 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Reading Comprehension & Memory</title>
+<style>
+  :root {
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --ink: #0f172a;
+    --muted: #475569;
+    --border: #e2e8f0;
+    --accent: #0f172a;
+    --good: #16a34a;
+    --good-bg: #dcfce7;
+    --good-ink: #14532d;
+    --bad: #dc2626;
+    --bad-bg: #fee2e2;
+    --bad-ink: #7f1d1d;
+    --warn: #d97706;
+    --radius: 12px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    font: 500 18px/1.6 system-ui, -apple-system, "Inter", "Segoe UI", sans-serif;
+    color: var(--ink);
+    min-height: 100vh;
+  }
+  .container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 4rem;
+  }
+  h1 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin: 0 0 1rem;
+    letter-spacing: -0.01em;
+  }
+  h2 {
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin: 0;
+  }
+  .muted { color: var(--muted); }
+
+  .card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 2rem;
+    box-shadow: 0 1px 3px rgba(0,0,0,.06);
+    border: 1px solid var(--border);
+  }
+
+  .btn {
+    appearance: none;
+    border: none;
+    background: var(--accent);
+    color: white;
+    font: inherit;
+    font-weight: 600;
+    padding: 0.7rem 1.25rem;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 0.05s ease, background 0.15s ease;
+  }
+  .btn:hover:not(:disabled) { transform: translateY(-1px); }
+  .btn:active:not(:disabled) { transform: translateY(0); }
+  .btn:disabled {
+    background: #94a3b8;
+    cursor: not-allowed;
+  }
+
+  .row {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .spacer { flex: 1; }
+
+  .timer {
+    font-variant-numeric: tabular-nums;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--ink);
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    padding: 0.35rem 0.85rem;
+    border-radius: 999px;
+    transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+  }
+  .timer.warn   { color: var(--warn); border-color: var(--warn); background: #fffbeb; }
+  .timer.danger { color: var(--bad);  border-color: var(--bad);  background: #fef2f2; }
+
+  .passage-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .ready {
+    text-align: center;
+    padding: 4rem 2rem;
+  }
+  .ready .num {
+    font-size: 7rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    margin: 0.5rem 0;
+  }
+  .ready .label {
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+
+  .q-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem 1.25rem 1rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 1px 3px rgba(0,0,0,.04);
+    animation: fadeUp 0.22s ease-out both;
+  }
+  .q-card:nth-of-type(2) { animation-delay: 0.06s; }
+  .q-card:nth-of-type(3) { animation-delay: 0.12s; }
+
+  .q-prompt {
+    font-weight: 600;
+    margin-bottom: 0.85rem;
+    line-height: 1.4;
+  }
+
+  .option {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 0.7rem 0.9rem;
+    margin-bottom: 0.45rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #fff;
+    cursor: pointer;
+    font: inherit;
+    color: inherit;
+    transition: background 0.1s ease, border-color 0.1s ease, color 0.1s ease;
+  }
+  .option:hover:not(:disabled) { background: #f8fafc; }
+  .option:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .option.selected { border-color: var(--accent); background: #f1f5f9; }
+  .option.correct  { background: var(--good-bg); border-color: var(--good); color: var(--good-ink); }
+  .option.wrong    { background: var(--bad-bg);  border-color: var(--bad);  color: var(--bad-ink); }
+  .option:disabled { cursor: default; }
+
+  .score-pill {
+    display: inline-block;
+    background: #f1f5f9;
+    border: 1px solid var(--border);
+    padding: 0.35rem 0.8rem;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+
+  .final {
+    text-align: center;
+    padding: 3rem 2rem;
+  }
+  .final .big {
+    font-size: 3.25rem;
+    font-weight: 700;
+    margin: 0.5rem 0 1rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: none; }
+  }
+  @keyframes popIn {
+    from { opacity: 0; transform: scale(0.96); }
+    to   { opacity: 1; transform: none; }
+  }
+  .pop { animation: popIn 0.22s ease-out both; }
+</style>
+</head>
+<body>
+<main class="container" id="app"></main>
+<script>
+(() => {
+  "use strict";
+
+  const PASSAGES = [
+    {
+      title: "The Orion Protocol",
+      body: "To initiate the Orion Protocol, the station commander must first align the external solar arrays to exactly 45 degrees. After a mandatory three-minute delay, the primary reactor output must be manually reduced to 72% capacity. Finally, the operator must flip the blue override switch located in Sector 4. If this sequence is interrupted, the entire system enters an automatic 12-hour lockdown.",
+      questions: [
+        {
+          prompt: "What angle must the solar arrays be aligned to?",
+          options: ["30 degrees", "45 degrees", "60 degrees", "72 degrees"],
+          correctIndex: 1,
+        },
+        {
+          prompt: "How long is the mandatory delay before reducing the reactor output?",
+          options: ["1 minute", "3 minutes", "5 minutes", "12 minutes"],
+          correctIndex: 1,
+        },
+        {
+          prompt: "What color is the override switch in Sector 4?",
+          options: ["Red", "Green", "Yellow", "Blue"],
+          correctIndex: 3,
+        },
+      ],
+    },
+    {
+      title: "The Vesper Owl",
+      body: "The Vesper Owl is a rare nocturnal predator native only to the Silver Pine Forest. It is easily identified by its 34-inch wingspan and the three distinct white stripes across its tail feathers. Unlike common owls, its diet consists almost exclusively of glowing neon beetles, which it hunts during a narrow window between midnight and 2:00 AM. In the wild, the Vesper Owl lives for approximately 14 years.",
+      questions: [
+        {
+          prompt: "What is the average wingspan of the Vesper Owl?",
+          options: ["24 inches", "30 inches", "34 inches", "40 inches"],
+          correctIndex: 2,
+        },
+        {
+          prompt: "How many white stripes are on the owl's tail feathers?",
+          options: ["Two", "Three", "Four", "Five"],
+          correctIndex: 1,
+        },
+        {
+          prompt: "What makes up the primary diet of the Vesper Owl?",
+          options: ["Field mice", "Neon beetles", "Silver moths", "Pine snakes"],
+          correctIndex: 1,
+        },
+      ],
+    },
+    {
+      title: "The Cobalt Treaty",
+      body: "Signed on October 14, 2042, the Cobalt Treaty finally resolved a bitter trade dispute between the Northern Coalition and the island of Oakhaven. The agreement mandated that Oakhaven export exactly 50,000 tons of raw cobalt annually. In exchange, the Northern Coalition agreed to provide heavy agricultural subsidies specifically for wheat and soy, with shipments arriving on the 15th of every month.",
+      questions: [
+        {
+          prompt: "In what year was the Cobalt Treaty signed?",
+          options: ["2038", "2040", "2042", "2045"],
+          correctIndex: 2,
+        },
+        {
+          prompt: "How much raw cobalt must Oakhaven export annually?",
+          options: ["15,000 tons", "42,000 tons", "50,000 tons", "100,000 tons"],
+          correctIndex: 2,
+        },
+        {
+          prompt: "What two specific crops were subsidized under the treaty?",
+          options: ["Corn and wheat", "Wheat and soy", "Soy and rice", "Rice and corn"],
+          correctIndex: 1,
+        },
+      ],
+    },
+  ];
+
+  const READ_SECONDS = 30;
+  const READY_COUNT = 3;
+
+  const state = {
+    phase: "idle",
+    passageIdx: 0,
+    totalScore: 0,
+    passageScore: 0,
+    selections: [],
+    shuffledQuestions: [],
+    timer: null,
+    remaining: READ_SECONDS,
+  };
+
+  const app = document.getElementById("app");
+
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function shuffleQuestionsFor(passage) {
+    return passage.questions.map((q) => {
+      const correctText = q.options[q.correctIndex];
+      const opts = shuffle(q.options);
+      return {
+        prompt: q.prompt,
+        options: opts,
+        correctIndex: opts.indexOf(correctText),
+      };
+    });
+  }
+
+  function formatTime(s) {
+    return `0:${String(s).padStart(2, "0")}`;
+  }
+
+  function render() {
+    clearTimer();
+    app.innerHTML = "";
+    switch (state.phase) {
+      case "idle":       return renderStart();
+      case "ready":      return renderReady();
+      case "reading":    return renderReading();
+      case "quiz":       return renderQuiz();
+      case "final":      return renderFinal();
+    }
+  }
+
+  function clearTimer() {
+    if (state.timer) {
+      clearInterval(state.timer);
+      state.timer = null;
+    }
+  }
+
+  function renderStart() {
+    app.innerHTML = `
+      <div class="card pop">
+        <h1>Reading Comprehension &amp; Memory</h1>
+        <p class="muted">
+          You'll read a short passage for 30 seconds. When the timer ends,
+          the text disappears and you'll answer three multiple-choice
+          questions from memory. Once you submit, your answers are locked —
+          so read carefully.
+        </p>
+        <div style="margin-top: 1.5rem;">
+          <button class="btn" id="begin" type="button">Begin</button>
+        </div>
+      </div>
+    `;
+    document.getElementById("begin").addEventListener("click", () => {
+      state.passageIdx = 0;
+      state.totalScore = 0;
+      enterReady();
+    });
+  }
+
+  function renderReady() {
+    app.innerHTML = `
+      <div class="card ready pop">
+        <div class="label" id="ready-label">Get ready</div>
+        <div class="num" id="ready-num">${READY_COUNT}</div>
+        <div class="muted">Reading starts in…</div>
+        <div class="muted" style="margin-top:0.75rem; font-size:0.95rem;">
+          Passage ${state.passageIdx + 1} of ${PASSAGES.length} · ${PASSAGES[state.passageIdx].title}
+        </div>
+      </div>
+    `;
+    let n = READY_COUNT;
+    const numEl = document.getElementById("ready-num");
+    state.timer = setInterval(() => {
+      n -= 1;
+      if (n <= 0) {
+        clearInterval(state.timer);
+        state.timer = null;
+        numEl.textContent = "Go!";
+        setTimeout(enterReading, 350);
+      } else {
+        numEl.textContent = n;
+        numEl.classList.remove("pop");
+        void numEl.offsetWidth;
+        numEl.classList.add("pop");
+      }
+    }, 1000);
+  }
+
+  function renderReading() {
+    const p = PASSAGES[state.passageIdx];
+    app.innerHTML = `
+      <div class="passage-meta">
+        <h2>${p.title} · <span class="muted" style="font-weight:500;">Passage ${state.passageIdx + 1} of ${PASSAGES.length}</span></h2>
+        <div class="timer" id="timer">${formatTime(state.remaining)}</div>
+      </div>
+      <div class="card">
+        <p style="margin:0;">${p.body}</p>
+      </div>
+    `;
+    updateTimerClasses();
+  }
+
+  function updateTimerClasses() {
+    const el = document.getElementById("timer");
+    if (!el) return;
+    el.classList.remove("warn", "danger");
+    if (state.remaining <= 5) el.classList.add("danger");
+    else if (state.remaining <= 10) el.classList.add("warn");
+  }
+
+  function enterReady() {
+    state.phase = "ready";
+    state.shuffledQuestions = shuffleQuestionsFor(PASSAGES[state.passageIdx]);
+    state.selections = state.shuffledQuestions.map(() => null);
+    render();
+  }
+
+  function enterReading() {
+    state.phase = "reading";
+    state.remaining = READ_SECONDS;
+    render();
+    state.timer = setInterval(() => {
+      state.remaining -= 1;
+      const el = document.getElementById("timer");
+      if (el) {
+        el.textContent = formatTime(Math.max(0, state.remaining));
+        updateTimerClasses();
+      }
+      if (state.remaining <= 0) {
+        clearInterval(state.timer);
+        state.timer = null;
+        enterQuiz();
+      }
+    }, 1000);
+  }
+
+  function enterQuiz() {
+    state.phase = "quiz";
+    state.passageScore = 0;
+    render();
+  }
+
+  function renderQuiz() {
+    const p = PASSAGES[state.passageIdx];
+    const qs = state.shuffledQuestions;
+    const allAnswered = () => state.selections.every((s) => s !== null);
+
+    const cards = qs.map((q, qi) => `
+      <div class="q-card" style="animation-delay:${qi * 60}ms">
+        <div class="q-prompt">${qi + 1}. ${escapeHTML(q.prompt)}</div>
+        ${q.options.map((opt, oi) => `
+          <button type="button" class="option" data-q="${qi}" data-o="${oi}">${escapeHTML(opt)}</button>
+        `).join("")}
+      </div>
+    `).join("");
+
+    app.innerHTML = `
+      <div class="passage-meta">
+        <h2>${p.title} · <span class="muted" style="font-weight:500;">Recall</span></h2>
+        <div class="score-pill">Passage ${state.passageIdx + 1} of ${PASSAGES.length}</div>
+      </div>
+      ${cards}
+      <div class="row" style="margin-top:1rem;">
+        <button class="btn" id="submit" type="button" ${allAnswered() ? "" : "disabled"}>Submit answers</button>
+      </div>
+    `;
+
+    document.querySelectorAll(".option").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (btn.disabled) return;
+        const qi = +btn.dataset.q;
+        const oi = +btn.dataset.o;
+        state.selections[qi] = oi;
+        const card = btn.closest(".q-card");
+        card.querySelectorAll(".option").forEach((b) => b.classList.remove("selected"));
+        btn.classList.add("selected");
+        const submit = document.getElementById("submit");
+        if (submit) submit.disabled = !allAnswered();
+      });
+    });
+
+    document.getElementById("submit").addEventListener("click", submitQuiz);
+  }
+
+  function submitQuiz() {
+    const qs = state.shuffledQuestions;
+    qs.forEach((q, qi) => {
+      const choices = document.querySelectorAll(`.option[data-q="${qi}"]`);
+      const chosen = state.selections[qi];
+      choices.forEach((b, oi) => {
+        b.disabled = true;
+        b.classList.remove("selected");
+        if (oi === q.correctIndex) b.classList.add("correct");
+        else if (oi === chosen) b.classList.add("wrong");
+      });
+      if (chosen === q.correctIndex) state.passageScore += 1;
+    });
+    state.totalScore += state.passageScore;
+
+    const submit = document.getElementById("submit");
+    if (submit) submit.remove();
+
+    const isLast = state.passageIdx === PASSAGES.length - 1;
+    const row = document.createElement("div");
+    row.className = "row";
+    row.style.marginTop = "1rem";
+    const score = document.createElement("div");
+    score.className = "score-pill";
+    score.textContent = `This passage: ${state.passageScore} / ${qs.length}`;
+    row.appendChild(score);
+    const spacer = document.createElement("div");
+    spacer.className = "spacer";
+    row.appendChild(spacer);
+    const nextBtn = document.createElement("button");
+    nextBtn.className = "btn";
+    nextBtn.id = "next";
+    nextBtn.type = "button";
+    nextBtn.textContent = isLast ? "See final score" : "Next passage";
+    row.appendChild(nextBtn);
+    app.appendChild(row);
+
+    nextBtn.addEventListener("click", () => {
+      if (isLast) {
+        state.phase = "final";
+        render();
+      } else {
+        state.passageIdx += 1;
+        enterReady();
+      }
+    });
+  }
+
+  function renderFinal() {
+    const total = PASSAGES.reduce((s, p) => s + p.questions.length, 0);
+    app.innerHTML = `
+      <div class="card final pop">
+        <div class="label" style="font-weight:600; letter-spacing:.08em; text-transform:uppercase; font-size:.85rem; color:var(--muted);">Final score</div>
+        <div class="big">${state.totalScore} / ${total}</div>
+        <p class="muted">Nice work. Want another round?</p>
+        <button class="btn" id="again" type="button">Play again</button>
+      </div>
+    `;
+    document.getElementById("again").addEventListener("click", () => {
+      state.passageIdx = 0;
+      state.totalScore = 0;
+      state.passageScore = 0;
+      state.shuffledQuestions = [];
+      state.selections = [];
+      enterReady();
+    });
+  }
+
+  function escapeHTML(s) {
+    return String(s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>
